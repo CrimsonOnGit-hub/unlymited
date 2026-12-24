@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrimsonFlame — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #04060d;
+      --bg-card: rgba(13, 19, 34, 0.82);
+      --border: rgba(255, 42, 85, 0.28);
+      --crimson: #ff2a55;
+      --crimson-glow: rgba(255, 42, 85, 0.35);
+      --cyan: #38e8ff;
+      --text: #f3f6ff;
+      --muted: #8f9bb8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 20%, #160c1f 0%, var(--bg-void) 55%);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 24px;
+    }
+
+    /* Animated Starfield */
+    .stars, .stars::after {
+      position: fixed;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 28% 72%, #c9e8ff, transparent),
+        radial-gradient(2px 2px at 44% 34%, #fff, transparent),
+        radial-gradient(1px 1px at 63% 14%, #ffd6e0, transparent),
+        radial-gradient(2px 2px at 78% 60%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 88% 26%, #9ef0ff, transparent),
+        radial-gradient(1px 1px at 92% 84%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 16% 88%, #fff, transparent);
+      background-size: 360px 360px;
+      opacity: 0.65;
+      animation: drift 90s linear infinite;
+    }
+    .stars::after {
+      background-size: 520px 520px;
+      opacity: 0.35;
+      animation-duration: 140s;
+    }
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-360px); }
+    }
+
+    /* Floating Crewmate Silhouette */
+    .crewmate-float {
+      position: fixed;
+      right: 7%;
+      bottom: 10%;
+      width: 110px;
+      opacity: 0.16;
+      pointer-events: none;
+      animation: float 9s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-14deg); }
+      50% { transform: translateY(-22px) rotate(-6deg); }
+    }
+
+    .shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 720px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 48px 36px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), 0 0 40px var(--crimson-glow);
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 42, 85, 0.12);
+      border: 1px solid rgba(255, 42, 85, 0.4);
+      color: var(--crimson);
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+    }
+
+    h1 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      margin-bottom: 14px;
+      text-shadow: 0 0 28px rgba(255, 42, 85, 0.35);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: rgba(7, 11, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: left;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 232, 255, 0.45);
+    }
+
+    .card-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff2a55, #d4143e);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 24px rgba(255, 42, 85, 0.4);
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255, 42, 85, 0.65);
+    }
+
+    .btn-ghost {
+      background: rgba(56, 232, 255, 0.08);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 232, 255, 0.35);
+      width: 100%;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(56, 232, 255, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      font-size: 0.82rem;
+      color: #5e6a87;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <!-- Minimal Floating Crewmate SVG -->
+  <svg class="crewmate-float" viewBox="0 0 100 120" fill="#ff2a55" aria-hidden="true">
+    <path d="M22 36 C22 14, 78 14, 78 36 L78 88 C78 96, 70 102, 62 102 L58 102 L58 84 L42 84 L42 102 L38 102 C30 102, 22 96, 22 88 Z"/>
+    <rect x="8" y="42" width="16" height="36" rx="8"/>
+    <rect x="42" y="28" width="42" height="24" rx="12" fill="#8ceeff"/>
+  </svg>
+
+  <main class="shell">
+    <div class="eyebrow"><span class="dot"></span> CrimsonFlame Network</div>
+    <h1>Welcome to the Ship</h1>
+    <p class="subtitle">
+      Home base for <strong>Unlymited (NA)</strong> — our custom Among Us Impostor server with FireBot, polls, anti-cheat guards, and mod-ready region installers.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Unlymited (NA) Server</div>
+        <div class="card-desc">
+          Connect on mobile or grab the one-click PC <code>regionInfo.json</code> installer for <code>ucau.crimsonflame.net</code>.
+        </div>
+        <a href="/servers" class="btn btn-primary">Go to /servers &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Direct Mobile Launch</div>
+        <div class="card-desc">
+          Already on Android or iOS? Open the game directly with the Unlymited (NA) region link.
+        </div>
+        <a href="amongus://init?servername=Unlymited%20(NA)&serverport=22023&serverip=34.75.91.112&usedtls=false" class="btn btn-ghost">Launch Game</a>
+      </div>
+    </div>
+
+    <div class="footer">CrimsonFlame &bull; ucau.crimsonflame.net</div>
+  </main>
+</body>
+</html>
