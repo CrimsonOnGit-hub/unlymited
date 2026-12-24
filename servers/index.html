@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unlymited (NA) — Servers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #04060d;
+      --bg-panel: rgba(12, 18, 33, 0.86);
+      --border: rgba(255, 42, 85, 0.35);
+      --crimson: #ff2a55;
+      --green: #2dff88;
+      --cyan: #38e8ff;
+      --text: #f3f6ff;
+      --muted: #8f9bb8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 80% 15%, #1d0c24 0%, var(--bg-void) 55%);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Starfield */
+    .stars, .stars::after {
+      position: fixed;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 14% 22%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 32% 68%, #9ef0ff, transparent),
+        radial-gradient(2px 2px at 56% 18%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 74% 76%, #ffd6e0, transparent),
+        radial-gradient(2px 2px at 88% 32%, #fff, transparent),
+        radial-gradient(1px 1px at 42% 88%, #fff, transparent);
+      background-size: 380px 380px;
+      opacity: 0.6;
+      animation: drift 95s linear infinite;
+    }
+    .stars::after {
+      background-size: 540px 540px;
+      opacity: 0.32;
+      animation-duration: 145s;
+    }
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-380px); }
+    }
+
+    .panel {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 32px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72), 0 0 42px rgba(255, 42, 85, 0.25);
+      text-align: center;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.15s ease;
+    }
+    .back-link:hover { color: #fff; }
+
+    .crewmate-badge {
+      width: 72px;
+      height: 86px;
+      margin: 0 auto 14px;
+      filter: drop-shadow(0 0 18px rgba(255, 42, 85, 0.45));
+      animation: bob 4s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      text-shadow: 0 0 24px rgba(255, 42, 85, 0.45);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(45, 255, 136, 0.1);
+      border: 1px solid rgba(45, 255, 136, 0.35);
+      color: var(--green);
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .specs {
+      background: rgba(4, 8, 18, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    .spec-label { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .spec-value { color: #fff; font-weight: 600; font-family: 'Chakra Petch', sans-serif; margin-top: 2px; word-break: break-all; }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-mobile {
+      background: linear-gradient(135deg, #ff2a55, #c81038);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 24px rgba(255, 42, 85, 0.4);
+    }
+    .btn-mobile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255, 42, 85, 0.65);
+    }
+
+    .btn-pc {
+      background: rgba(56, 232, 255, 0.1);
+      color: var(--cyan);
+      border-color: rgba(56, 232, 255, 0.4);
+    }
+    .btn-pc:hover {
+      background: rgba(56, 232, 255, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(56, 232, 255, 0.22);
+    }
+
+    .hint {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <main class="panel">
+    <a href="/" class="back-link">&larr; Back to Home</a>
+
+    <!-- Crewmate Icon -->
+    <svg class="crewmate-badge" viewBox="0 0 100 120" fill="#ff2a55" aria-hidden="true">
+      <path d="M22 36 C22 14, 78 14, 78 36 L78 88 C78 96, 70 102, 62 102 L58 102 L58 84 L42 84 L42 102 L38 102 C30 102, 22 96, 22 88 Z"/>
+      <rect x="8" y="42" width="16" height="36" rx="8"/>
+      <rect x="42" y="28" width="42" height="24" rx="12" fill="#8ceeff"/>
+      <rect x="52" y="33" width="22" height="6" rx="3" fill="#ffffff" opacity="0.65"/>
+    </svg>
+
+    <h1>Unlymited (NA)</h1>
+    <div class="status-pill"><span class="pulse-dot"></span> Server Status: Online</div>
+
+    <div class="specs">
+      <div>
+        <div class="spec-label">Region Host</div>
+        <div class="spec-value">ucau.crimsonflame.net</div>
+      </div>
+      <div>
+        <div class="spec-label">PC Port (HTTPS)</div>
+        <div class="spec-value">443 (UseDtls: false)</div>
+      </div>
+      <div>
+        <div class="spec-label">Mobile Direct</div>
+        <div class="spec-value">34.75.91.112:22023</div>
+      </div>
+      <div>
+        <div class="spec-label">Server Suite</div>
+        <div class="spec-value">Impostor + FireBot</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="amongus://init?servername=Unlymited%20(NA)&serverport=22023&serverip=34.75.91.112&usedtls=false" class="btn btn-mobile">
+        Connect (Mobile)
+      </a>
+      <button onclick="downloadBatchScript()" class="btn btn-pc">
+        Download PC Setup (.bat)
+      </button>
+    </div>
+
+    <p class="hint">
+      On PC, close Among Us before running the <code>.bat</code> installer, then relaunch and select <strong>Unlymited (NA)</strong> from your region dropdown.
+    </p>
+  </main>
+
+  <script>
+    function downloadBatchScript() {
+      const batchContent =
+        `@echo off
+` +
+        `title Unlymited (NA) PC Installer
+` +
+        `echo Locating Among Us AppData folder...
+` +
+        `set "targetDir=%LocalAppData%Low\Innersloth\Among Us"
+
+` +
+        `if not exist "%targetDir%" (
+` +
+        `    echo Error: Among Us data folder not found. Make sure the game is installed.
+` +
+        `    pause
+` +
+        `    exit
+` +
+        `)
+
+` +
+        `echo Writing server configuration...
+` +
+        `(
+` +
+        `echo {
+` +
+        `echo   "CurrentRegionIdx": 0,
+` +
+        `echo   "Regions": [
+` +
+        `echo     {
+` +
+        `echo       "$type": "StaticHttpRegionInfo, Assembly-CSharp",
+` +
+        `echo       "Name": "Unlymited (NA)",
+` +
+        `echo       "PingServer": "ucau.crimsonflame.net",
+` +
+        `echo       "Servers": [
+` +
+        `echo         {
+` +
+        `echo           "Name": "Unlymited-NA-Http-1",
+` +
+        `echo           "Ip": "https://ucau.crimsonflame.net",
+` +
+        `echo           "Port": 443,
+` +
+        `echo           "UseDtls": false,
+` +
+        `echo           "Players": 0,
+` +
+        `echo           "ConnectionFailures": 0
+` +
+        `echo         }
+` +
+        `echo       ],
+` +
+        `echo       "TargetServer": null,
+` +
+        `echo       "TranslateName": 1003
+` +
+        `echo     }
+` +
+        `echo   ]
+` +
+        `echo }
+` +
+        `) > "%targetDir%\regionInfo.json"
+
+` +
+        `echo Success! Unlymited (NA) has been added to your game regions via HTTPS.
+` +
+        `echo Restart Among Us and select Unlymited (NA) from the region list.
+` +
+        `pause`;
+
+      const blob = new Blob([batchContent], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = "InstallUnlymitedPC.bat";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
